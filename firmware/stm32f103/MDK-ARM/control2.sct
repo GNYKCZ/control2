@@ -1,0 +1,17 @@
+; STM32F103C8 标称 64 KiB Flash / 20 KiB RAM，不使用 C8 非标称额外 Flash。
+LR_IROM1 0x08000000 0x00010000 {
+  ER_IROM1 0x08000000 0x00010000 {
+    *.o (RESET, +First)
+    *(InRoot$$Sections)
+    .ANY (+RO)
+  }
+  RW_IRAM1 0x20000000 0x00004400 {
+    .ANY (+RW +ZI)
+  }
+  ; 原厂startup保留1KiB STACK原字节；另留连续下方2KiB，实际向下增长空间3KiB。
+  ; 当前正式目标使用microlib的__initial_sp，不使用非microlib的Stack_Mem下界返回。
+  RW_STACK_EXTENSION 0x20004400 EMPTY 0x00000800 { }
+  RW_STACK 0x20004C00 UNINIT 0x00000400 {
+    startup_stm32f103xb.o (STACK)
+  }
+}

@@ -1,0 +1,5 @@
+# Preserve the original bytes recorded in firmware/stm32f103/vendor_sources.json.
+/firmware/stm32f103/Drivers/** -text
+/firmware/stm32f103/LICENSES/** -text
+/firmware/stm32f103/Core/Src/system_stm32f1xx.c -text
+/firmware/stm32f103/MDK-ARM/startup_stm32f103xb.s -text
